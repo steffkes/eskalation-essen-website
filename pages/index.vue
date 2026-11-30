@@ -106,8 +106,8 @@ const togglePlay = (e) =>
 
       <div class="galerie mb-5">
         <img
-          src="/images/testlauf/team.jpg"
-          alt="Feuerwehrleute lachend am Ende der Rolltreppe"
+          src="/images/testlauf/team-rolltreppe.jpg"
+          alt="Zwei Feuerwehrleute posieren lachend auf der Rolltreppe"
           class="breit"
           loading="lazy"
         />
@@ -146,8 +146,8 @@ const togglePlay = (e) =>
         loading="lazy"
       />
       <img
-        src="/images/testlauf/foerderturm.jpg"
-        alt="Der Förderturm von Schacht XII auf Zollverein"
+        src="/images/testlauf/ausblick-zollverein.jpg"
+        alt="Feuerwehrmann oben am Geländer, dahinter Herbstwald und die Schornsteine von Zollverein"
         loading="lazy"
       />
     </div>

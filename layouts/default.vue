@@ -15,7 +15,7 @@ useSeoMeta({
   ogImage: event.url + "/og.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: "Die orange Rolltreppe am Ruhr Museum auf Zollverein",
+  ogImageAlt: "Feuerwehrmann läuft die orange Rolltreppe am Ruhr Museum auf Zollverein hoch",
   twitterTitle: shareTitle,
   twitterDescription: event.description,
 });
