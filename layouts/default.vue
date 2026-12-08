@@ -15,7 +15,8 @@ useSeoMeta({
   ogImage: event.url + "/og.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: "Feuerwehrmann läuft die orange Rolltreppe am Ruhr Museum auf Zollverein hoch",
+  ogImageAlt:
+    "Feuerwehrmann läuft die orange Rolltreppe am Ruhr Museum auf Zollverein hoch",
   twitterTitle: shareTitle,
   twitterDescription: event.description,
 });
@@ -117,12 +118,6 @@ useHead({
       </section>
 
       <slot />
-
-      <div class="px-6">
-        <p class="has-text-right">
-          <a href="/impressum" class="has-text-grey-light">Impressum</a>
-        </p>
-      </div>
 
       <CompetitionsFooter :event="event" class="px-6 pb-6" />
     </div>
