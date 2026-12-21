@@ -64,7 +64,7 @@ async function contactForm() {
       nochmal – oder schreib uns direkt eine E-Mail.
     </div>
 
-    <div style="position: absolute; left: -10000px" aria-hidden="true">
+    <div class="is-sr-only" aria-hidden="true">
       <label>
         Website
         <input v-model="website" type="text" tabindex="-1" autocomplete="off" />

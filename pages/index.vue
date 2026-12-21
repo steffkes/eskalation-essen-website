@@ -2,9 +2,9 @@
 const { event } = await useEvent();
 
 const fakten = [
-  { zahl: "58 m", text: "Länge" },
-  { zahl: "24 m", text: "Höhe" },
-  { zahl: "90 s", text: "Fahrzeit" },
+  { heading: "Länge", title: "58 m" },
+  { heading: "Höhe", title: "24 m" },
+  { heading: "Fahrzeit", title: "90 s" },
 ];
 
 // looping videos need a way to stop them (WCAG 2.2.2)
@@ -33,52 +33,55 @@ const togglePlay = (e) =>
         </p>
       </div>
 
-      <div class="columns is-mobile is-gapless fakten mb-5">
-        <div v-for="f in fakten" :key="f.zahl" class="column has-text-centered">
-          <p class="fakt-zahl">{{ f.zahl }}</p>
-          <p class="fakt-text">{{ f.text }}</p>
-        </div>
-      </div>
+      <FaktenLeiste :fakten="fakten" class="mb-5" />
 
       <p class="mb-6">
-        <a href="#mitmachen" class="button is-medium is-fullwidth cta">
+        <a href="#mitmachen" class="button is-primary is-medium is-fullwidth has-text-weight-bold">
           Ich will mitlaufen!
         </a>
       </p>
 
       <h2 class="title is-4">So fühlt sich das an</h2>
 
-      <div class="columns is-mobile videos mb-5">
-        <figure class="column">
-          <video
-            src="/videos/laeufer-nach-oben.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            title="Klicken zum Pausieren"
-            @click="togglePlay"
-          ></video>
-          <figcaption class="has-text-grey-dark is-size-7">
-            58 Meter. Kein Absatz. Keine Pause.
-          </figcaption>
-        </figure>
-        <figure class="column">
-          <video
-            src="/videos/zollverein-testlauf.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            title="Klicken zum Pausieren"
-            @click="togglePlay"
-          ></video>
-          <figcaption class="has-text-grey-dark is-size-7">
-            Die Treppe hört nicht auf. Du schon?
-          </figcaption>
-        </figure>
+      <div class="fixed-grid has-2-cols mb-5">
+        <div class="grid">
+          <figure class="cell">
+            <div class="image is-9by16">
+              <video
+                class="has-ratio has-radius-normal"
+                src="/videos/laeufer-nach-oben.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                title="Klicken zum Pausieren"
+                @click="togglePlay"
+              ></video>
+            </div>
+            <figcaption class="has-text-grey-dark is-size-7 mt-1">
+              58 Meter. Kein Absatz. Keine Pause.
+            </figcaption>
+          </figure>
+          <figure class="cell">
+            <div class="image is-9by16">
+              <video
+                class="has-ratio has-radius-normal"
+                src="/videos/zollverein-testlauf.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                title="Klicken zum Pausieren"
+                @click="togglePlay"
+              ></video>
+            </div>
+            <figcaption class="has-text-grey-dark is-size-7 mt-1">
+              Die Treppe hört nicht auf. Du schon?
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       <QuoteElement name="Marcus" department="FF Taufkirchen/Vils">
@@ -104,14 +107,14 @@ const togglePlay = (e) =>
         <p>Cut-off-Zeiten und Wertung geben wir rechtzeitig bekannt.</p>
       </div>
 
-      <div class="galerie mb-5">
+      <figure class="image is-4by3 mb-5">
         <img
           src="/images/testlauf/team-rolltreppe.jpg"
           alt="Zwei Feuerwehrleute posieren lachend auf der Rolltreppe"
-          class="breit"
+          class="has-radius-normal"
           loading="lazy"
         />
-      </div>
+      </figure>
 
       <QuoteElement name="Martin" department="BF Krefeld">
         Die Lichter anmachen, bevor die Lampen ausgehen 🤣
@@ -139,17 +142,25 @@ const togglePlay = (e) =>
       </p>
     </div>
 
-    <div class="galerie quadrat mb-5">
-      <img
-        src="/images/testlauf/rolltreppe-aussen.jpg"
-        alt="Die verglaste Rolltreppe an der Kohlenwäsche von außen"
-        loading="lazy"
-      />
-      <img
-        src="/images/testlauf/ausblick-zollverein.jpg"
-        alt="Feuerwehrmann oben am Geländer, dahinter Herbstwald und die Schornsteine von Zollverein"
-        loading="lazy"
-      />
+    <div class="fixed-grid has-2-cols mb-5">
+      <div class="grid">
+        <figure class="cell image is-square">
+          <img
+            src="/images/testlauf/rolltreppe-aussen.jpg"
+            alt="Die verglaste Rolltreppe an der Kohlenwäsche von außen"
+            class="has-radius-normal"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="cell image is-square">
+          <img
+            src="/images/testlauf/ausblick-zollverein.jpg"
+            alt="Feuerwehrmann oben am Geländer, dahinter Herbstwald und die Schornsteine von Zollverein"
+            class="has-radius-normal"
+            loading="lazy"
+          />
+        </figure>
+      </div>
     </div>
 
     <QuoteElement name="Manuel" department="BwF Laupheim">
@@ -179,78 +190,14 @@ const togglePlay = (e) =>
 </template>
 
 <style scoped>
-.fakten {
-  border-top: 3px solid #f26a1b;
-  border-bottom: 3px solid #f26a1b;
-  padding: 0.75rem 0;
+/* Nur, was Bulma nicht mitbringt: object-fit, Sprungabstand */
+.image img,
+.image video {
+  object-fit: cover;
 }
 
-.fakt-zahl {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #f26a1b;
-}
-
-.fakt-text {
-  font-size: 0.8rem;
-  color: #7a7a7a;
-}
-
-.cta {
-  background: #f26a1b;
-  border-color: #f26a1b;
-  color: #fff;
-  font-weight: 700;
-}
-
-.cta:hover {
-  background: #d95a10;
-  color: #fff;
-}
-
-.videos {
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.videos video {
+.image video {
   cursor: pointer;
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  border-radius: 6px;
-  background: #000;
-}
-
-.videos figcaption {
-  margin-top: 0.25rem;
-}
-
-.galerie {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.galerie img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.galerie img.breit {
-  grid-column: 1 / -1;
-  aspect-ratio: 4 / 3;
-}
-
-.galerie.quadrat img {
-  aspect-ratio: 1 / 1;
 }
 
 #mitmachen {

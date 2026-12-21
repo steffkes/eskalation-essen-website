@@ -1,3 +1,5 @@
+name: eskalation-essen-website
+
 services:
   app:
     image: node:23.8.0-alpine3.20
@@ -6,6 +8,6 @@ services:
     volumes:
       - ./:/app
     ports:
-      - 127.0.0.1:7400:3000
+      - 127.0.0.1:7402:3000 # 7400/7401 belegt Eskalation Frankfurt
     environment:
       - AIRTABLE_API_KEY
