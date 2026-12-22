@@ -2,6 +2,7 @@
 
 Nuxt 3 + Bulma 1, eine Seite plus Formular (landet in Airtable, auch lokal). Gemeinsame Basis ist der
 [Competitions-Layer](https://github.com/steffkes/competitions-layer), Anleitung in dessen README (Branch `competitions-template`).
+Das Vorschaubild `public/og.jpg` entsteht nach den Vorgaben im README des Layers, Abschnitt „Vorschaubild“.
 Dev-Server nur über Docker: `docker compose up app`, der Port steht in der `docker-compose.yml`. Kein npm/node auf dem Host.
 
 ## Grundregeln fürs Bauen
