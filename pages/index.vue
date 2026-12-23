@@ -6,10 +6,6 @@ const fakten = [
   { heading: "Höhe", title: "24 m" },
   { heading: "Fahrzeit", title: "90 s" },
 ];
-
-// looping videos need a way to stop them (WCAG 2.2.2)
-const togglePlay = (e) =>
-  e.target.paused ? e.target.play() : e.target.pause();
 </script>
 
 <template>
@@ -47,17 +43,11 @@ const togglePlay = (e) =>
         <div class="grid">
           <figure class="cell">
             <div class="image is-9by16">
-              <video
+              <LoopVideo
                 class="has-ratio has-radius-normal"
                 src="/videos/laeufer-nach-oben.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                title="Klicken zum Pausieren"
-                @click="togglePlay"
-              ></video>
+                beschreibung="Feuerwehrmann läuft die orange Rolltreppe hinauf, von hinten gesehen"
+              />
             </div>
             <figcaption class="has-text-grey-dark is-size-7 mt-1">
               58 Meter. Kein Absatz. Keine Pause.
@@ -65,17 +55,11 @@ const togglePlay = (e) =>
           </figure>
           <figure class="cell">
             <div class="image is-9by16">
-              <video
+              <LoopVideo
                 class="has-ratio has-radius-normal"
                 src="/videos/zollverein-testlauf.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                title="Klicken zum Pausieren"
-                @click="togglePlay"
-              ></video>
+                beschreibung="Feuerwehrmann läuft gegen die Rolltreppe an, danach sitzt er erschöpft am Boden"
+              />
             </div>
             <figcaption class="has-text-grey-dark is-size-7 mt-1">
               Die Treppe hört nicht auf. Du schon?
@@ -199,10 +183,6 @@ const togglePlay = (e) =>
 .image img,
 .image video {
   object-fit: cover;
-}
-
-.image video {
-  cursor: pointer;
 }
 
 #mitmachen {
