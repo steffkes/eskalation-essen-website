@@ -108,8 +108,10 @@ const togglePlay = (e) =>
       </div>
 
       <figure class="image is-4by3 mb-5">
-        <img
+        <Foto
           src="/images/testlauf/team-rolltreppe.jpg"
+          :breite="1600"
+          sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw"
           alt="Zwei Feuerwehrleute posieren lachend auf der Rolltreppe"
           class="has-radius-normal"
           loading="lazy"
@@ -124,6 +126,7 @@ const togglePlay = (e) =>
 
   <ImageSection
     url="/images/testlauf/rolltreppe-nacht.jpg"
+    url-mobil="/images/testlauf/rolltreppe-nacht-960.jpg"
     :position="{ y: 60 }"
     :ratio="3 / 4"
   >
@@ -145,16 +148,18 @@ const togglePlay = (e) =>
     <div class="fixed-grid has-2-cols mb-5">
       <div class="grid">
         <figure class="cell image is-square">
-          <img
+          <Foto
             src="/images/testlauf/rolltreppe-aussen.jpg"
+            :breite="1600"
             alt="Die verglaste Rolltreppe an der Kohlenwäsche von außen"
             class="has-radius-normal"
             loading="lazy"
           />
         </figure>
         <figure class="cell image is-square">
-          <img
+          <Foto
             src="/images/testlauf/ausblick-zollverein.jpg"
+            :breite="1200"
             alt="Feuerwehrmann oben am Geländer, dahinter Herbstwald und die Schornsteine von Zollverein"
             class="has-radius-normal"
             loading="lazy"

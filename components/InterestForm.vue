@@ -79,6 +79,7 @@ async function contactForm() {
             <input
               v-model="name"
               type="text"
+              autocomplete="name"
               class="input"
               placeholder="Dein Name"
               required
@@ -93,6 +94,7 @@ async function contactForm() {
             <input
               v-model="origin"
               type="text"
+              autocomplete="organization"
               class="input"
               placeholder="z.B. FF Musterstadt"
               required
@@ -108,6 +110,7 @@ async function contactForm() {
             <input
               v-model="phone"
               type="tel"
+              autocomplete="tel"
               class="input"
               placeholder="Für WhatsApp"
               required

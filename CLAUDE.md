@@ -17,6 +17,17 @@ Dev-Server nur über Docker: `docker compose up app`, der Port steht in der `doc
 3. **Daten an einer Stelle.** Name, Ort, Datum und Kontakt stehen in `event.js`. Seiten wiederholen das nicht von Hand.
 4. **Texte** folgen dem Styleguide `../../eskalation-frankfurt/styleguide-kommunikation.md`.
 
+## Mobil zuerst
+
+90–95 % der Besuche kommen vom Handy. Jede Änderung zuerst bei 375 px Breite prüfen (und bei 320 px,
+ob nichts seitlich übersteht), dann am Desktop.
+
+## Bilder
+
+Fotos im Inhalt über `<Foto>` aus dem Layer einbinden, nicht als `<img>`: Das Handy lädt dann eine kleinere Fassung.
+Welche Fassungen ein neues Foto braucht und wie sie entstehen, steht oben in `Foto.vue`.
+Hintergrundbilder von `ImageSection` bekommen mobil über `url-mobil` eine kleinere Fassung.
+
 ## Komponenten
 
 Keine zentrale Liste, die veraltet. Jede neue Komponente beschreibt sich im Kommentar ganz oben: wofür sie da ist
